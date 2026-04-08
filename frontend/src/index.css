@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vscode-sidebar: #252526;
+  --color-vscode-editor: #1e1e1e;
+  --color-vscode-activityBar: #333333;
+  --color-vscode-border: #3c3c3c;
+  --color-vscode-text: #cccccc;
+  --color-vscode-textSelected: #ffffff;
+  --color-vscode-explorerHover: #2a2d2e;
+  --color-vscode-explorerSelected: #37373d;
+}
+
+/* Light Mode Overrides */
+.light {
+  --color-vscode-sidebar: #f3f3f3;
+  --color-vscode-editor: #ffffff;
+  --color-vscode-activityBar: #2c2c2c;
+  --color-vscode-border: #e1e1e1;
+  --color-vscode-text: #616161;
+  --color-vscode-textSelected: #000000;
+  --color-vscode-explorerHover: #e8e8e8;
+  --color-vscode-explorerSelected: #cfdcea;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-vscode-editor);
+  color: var(--color-vscode-text);
+  transition: background-color 0.2s, color 0.2s;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #ccc;
+}
