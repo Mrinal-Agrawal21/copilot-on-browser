@@ -1,76 +1,102 @@
-# Copilot on Browser (VS Code Replica)
+# ⚡ Copilot on Browser: A VS Code Replica
 
-A premium, full-stack VS Code replica built with React, Node.js, and Monaco Editor. This project features a fully functional recursive file system, live code editing, and a sleek, themeable UI.
+![VS Code Replica Banner](https://img.shields.io/badge/VS_Code-Replica-blue?style=for-the-badge&logo=visual-studio-code)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Monaco](https://img.shields.io/badge/Monaco_Editor-FFD700?style=for-the-badge&logo=javascript&logoColor=black)
 
-## 🚀 Features
+**Copilot on Browser** is a state-of-the-art, full-stack IDE simulation built to mimic the look, feel, and functionality of Visual Studio Code. From recursive file management to real-time code persistence, this project brings the desktop editing experience to your browser.
 
-- **Monaco Editor Integration**: The same powerful editor that powers VS Code, with IntelliSense, syntax highlighting, and smooth scrolling.
-- **Recursive File System**: Create, read, and manage nested files and folders in a real backend directory.
-- **Real-time Synchronization**: Save your progress with `Ctrl + S`, synced directly to a Node.js backend.
-- **VS Code Aesthetics**: 
-  - Dynamic Activity Bar & Sidebar.
-  - Theme Switcher (Dark/Light mode) with premium CSS transitions.
-  - File-type icons (JavaScript, TypeScript, CSS, etc.).
-- **Robust Backend**: Built with Express, Mongoose, and JWT-ready authentication architecture.
+---
 
-## 🛠️ Tech Stack
+## ✨ Premium Features
 
-**Frontend:**
-- React 19 + TypeScript
-- Vite
-- Tailwind CSS v4
-- Monaco Editor (`@monaco-editor/react`)
-- Lucide React (Icons)
-- Axios
+### 🛠️ The Editor Experience
+- **Monaco Engine Power**: Leveraging the same engine that powers VS Code for professional-grade IntelliSense, multiple cursors, and syntax highlighting.
+- **Language Aware**: Auto-detects and highlights `JSX`, `TSX`, `JS`, `CSS`, `HTML`, and `JSON` based on file extension.
+- **Save with ease**: Full keyboard support with `Ctrl + S` integration for instant backend synchronization.
 
-**Backend:**
-- Node.js & Express
-- MongoDB (Mongoose)
-- JWT (Access & Refresh Tokens)
-- FS/Promises (File System Management)
+### 📂 Advanced File System
+- **Recursive Tree Logic**: A custom-built recursive file explorer that supports infinite nesting of folders and files.
+- **Inline Controls**: Quick-action buttons (New File / New Folder) that appear on hover for specific directories.
+- **Real-time Sync**: Every file operation is persisted in a real Node.js environment, not just local storage.
 
-## 📦 Installation & Setup
+### 🎨 Design & Aesthetics
+- **Seamless Theme Switching**: Toggle between a pixel-perfect **VS Code Dark** and **Light** theme with smooth CSS transitions.
+- **Micro-animations**: Subtle hover effects, pulsing save indicators, and smooth-scrolling trees for a premium feel.
+- **Responsive Layout**: Resizable components that maintain the classic Activity Bar, Sidebar, and Editor stack.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Mrinal-Agrawal21/copilot-on-browser.git
-   cd copilot-on-browser
-   ```
+---
 
-2. **Setup Backend:**
-   ```bash
-   cd backend
-   npm install
-   ```
-   - Create a `.env` file in the `backend` folder and add:
-     ```env
-     PORT = 3000
-     MONGODB_URI = your_mongodb_uri
-     CORS_ORIGIN = http://localhost:5173
-     ACCESS_TOKEN_SECRET = your_secret
-     REFRESH_TOKEN_SECRET = your_secret
-     ```
-   - Start the server:
-     ```bash
-     npm run dev
-     ```
+## 🏗️ Architecture Overview
 
-3. **Setup Frontend:**
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-   - Start the development server:
-     ```bash
-     npm run dev
-     ```
+The project follows a clean, modular **Monolithic Architecture** divided into two main ecosystems:
 
-## ⌨️ Practical Shortcuts
+- **Frontend**: A React-powered Single Page Application (SPA) using **Tailwind CSS v4** for styling and **Axios** for state-driven communication with the API.
+- **Backend**: A robust **Express.js** API using **Mongoose** for data persistence and **fs/promises** for low-level file system manipulation.
 
-- **Ctrl + S**: Save the current file to the backend.
-- **Theme Button**: Toggle between VS Code Dark and Light themes.
-- **Explorer Icons**: Hover over folders to see options for creating nested files/folders.
+---
+
+## 🚀 Getting Started
+
+### 1️⃣ Clone & Install
+```bash
+git clone https://github.com/Mrinal-Agrawal21/copilot-on-browser.git
+cd copilot-on-browser
+```
+
+### 2️⃣ Configure Backend
+Navigate to the `backend` folder and install dependencies:
+```bash
+cd backend
+npm install
+```
+Create a `.env` file:
+```env
+PORT = 3000
+MONGODB_URI = your_mongodb_uri
+CORS_ORIGIN = http://localhost:5173
+ACCESS_TOKEN_SECRET = your_token_secret
+REFRESH_TOKEN_SECRET = your_token_secret
+```
+Run the server:
+```bash
+npm run dev
+```
+
+### 3️⃣ Launch Frontend
+Navigate to the `frontend` folder and install dependencies:
+```bash
+cd ../frontend
+npm install
+```
+Run the client:
+```bash
+npm run dev
+```
+
+---
+
+## 🗺️ Roadmap
+- [ ] **Multi-file Tabs**: Switch between multiple open files.
+- [ ] **Terminal Integration**: A real-time integrated terminal using xterm.js.
+- [ ] **Git Support**: Basic git commit/push actions directly from the sidebar.
+- [ ] **Live Collaboration**: real-time co-authoring using WebSockets.
+
+---
+
+## 🤝 Contributing
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
 
 ## 📜 License
+Distributed under the **ISC License**. See `LICENSE` for more information.
 
-This project is licensed under the ISC License.
+**Crafted with ❤️ by Mrinal Agrawal**
