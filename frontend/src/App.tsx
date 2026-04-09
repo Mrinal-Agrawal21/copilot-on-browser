@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ActivityBar from './components/ActivityBar';
 import Sidebar from './components/Sidebar';
 import CodeEditor from './components/Editor';
+import BottomPanel from './components/BottomPanel';
 import axios from 'axios';
 
 function App() {
@@ -10,6 +11,14 @@ function App() {
   const [selectedParentPath, setSelectedParentPath] = useState<string>('');
   const [fileContent, setFileContent] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  
+  // Terminal / Preview States
+  const [showPanel, setShowPanel] = useState<boolean>(false);
+  const [panelMode, setPanelMode] = useState<'output' | 'preview'>('output');
+  const [consoleOutput, setConsoleOutput] = useState<{ stdout: string; stderr: string; exitCode: number | null }>({
+    stdout: '', stderr: '', exitCode: null
+  });
+  const [previewHTML, setPreviewHTML] = useState<string>('');
 
   const toggleTheme = () => {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
@@ -35,7 +44,6 @@ function App() {
         }
     } catch (error) {
         console.error("Error reading file:", error);
-        alert("Failed to read file content");
     }
   };
 
@@ -43,19 +51,52 @@ function App() {
     if (!selectedFileName) return;
     try {
         setIsSaving(true);
-        const response = await axios.put('http://localhost:3000/api/v1/file/update', {
+        await axios.put('http://localhost:3000/api/v1/file/update', {
             name: selectedFileName,
             parentPath: selectedParentPath,
             content: fileContent
         });
-        if (response.data.success) {
-            console.log("File saved!");
-        }
     } catch (error) {
         console.error("Error saving file:", error);
-        alert("Failed to save file");
     } finally {
         setIsSaving(false);
+    }
+  };
+
+  const handleRun = async () => {
+    if (!selectedFileName) return;
+
+    // Mode Selection
+    if (selectedFileName.endsWith('.html')) {
+        setPanelMode('preview');
+        setPreviewHTML(fileContent);
+        setShowPanel(true);
+    } else if (selectedFileName.endsWith('.js')) {
+        setPanelMode('output');
+        setShowPanel(true);
+        setConsoleOutput({ stdout: 'Running script...\n', stderr: '', exitCode: null });
+        
+        try {
+            const response = await axios.post('http://localhost:3000/api/v1/run', {
+                name: selectedFileName,
+                parentPath: selectedParentPath
+            });
+            if (response.data.success) {
+                setConsoleOutput({
+                    stdout: response.data.data.output,
+                    stderr: response.data.data.error,
+                    exitCode: response.data.data.exitCode
+                });
+            }
+        } catch (error: any) {
+            setConsoleOutput({
+                stdout: '',
+                stderr: error.response?.data?.message || 'Failed to connect to execution engine.',
+                exitCode: 1
+            });
+        }
+    } else {
+        alert("Run is only supported for .js (Console) and .html (Preview) files.");
     }
   };
 
@@ -73,20 +114,30 @@ function App() {
 
   return (
     <div className="flex w-screen h-screen bg-vscode-editor overflow-hidden select-none text-vscode-text">
-      {/* 1. Left Sidebar Stack */}
       <ActivityBar onThemeToggle={toggleTheme} currentTheme={theme} />
       <Sidebar onFileSelect={handleFileSelect} />
       
-      {/* 2. Center Content (Editor) */}
-      <CodeEditor 
-        currentTheme={theme} 
-        fileName={selectedFileName} 
-        fileContent={fileContent} 
-        onCodeChange={(val) => setFileContent(val || '')}
-        onSave={handleSave}
-      />
+      <div className="flex-1 flex flex-col min-w-0">
+          <CodeEditor 
+            currentTheme={theme} 
+            fileName={selectedFileName} 
+            fileContent={fileContent} 
+            onCodeChange={(val) => setFileContent(val || '')}
+            onSave={handleSave}
+            onRun={handleRun}
+          />
+          
+          {showPanel && (
+              <BottomPanel 
+                mode={panelMode}
+                output={consoleOutput}
+                previewContent={previewHTML}
+                onClose={() => setShowPanel(false)}
+                onClear={() => setConsoleOutput({ stdout: '', stderr: '', exitCode: null })}
+              />
+          )}
+      </div>
 
-      {/* 3. Right Sidebar (Reserved for later) */}
       <div className="w-64 border-l border-vscode-border bg-vscode-sidebar hidden lg:block relative">
         {isSaving && (
             <div className="absolute top-2 right-2 flex items-center gap-2 text-[11px] opacity-70 animate-pulse">
